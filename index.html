@@ -26,7 +26,6 @@
     body {
       font-family: 'Inter', system-ui, sans-serif;
     }
-    /* Interruptor deslizante tipo ON/OFF */
     .toggle-switch {
       position: relative;
       display: inline-flex;
@@ -112,7 +111,6 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
-  <!-- Barra superior -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -125,7 +123,6 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <!-- Botón de Descargar imagen -->
         <button
           type="button"
           onclick="downloadScheduleImage()"
@@ -135,7 +132,6 @@
           <span>Descargar imagen del horario</span>
         </button>
 
-        <!-- Botón nativo de Imprimir / PDF -->
         <button
           type="button"
           onclick="window.print()"
@@ -145,7 +141,6 @@
           <span>Imprimir / PDF</span>
         </button>
 
-        <!-- Modo de ventana -->
         <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium">
           <button
             type="button"
@@ -165,7 +160,6 @@
           </button>
         </div>
 
-        <!-- Botón de tema oscuro ON/OFF -->
         <button
           type="button"
           id="darkThemeBtn"
@@ -179,7 +173,6 @@
     </div>
   </header>
 
-  <!-- Notificaciones / mensajes -->
   <div id="statusBanner" class="max-w-7xl mx-auto px-4 sm:px-6 mt-4 hidden">
     <div id="statusBannerInner" class="rounded-2xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3">
       <span id="statusBannerText"></span>
@@ -187,7 +180,6 @@
     </div>
   </div>
 
-  <!-- Mini Guía -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-4">
     <details class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm transition">
       <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm text-slate-800 dark:text-slate-200 list-none">
@@ -198,33 +190,17 @@
         <span class="transition group-open:rotate-180">▼</span>
       </summary>
       <ol class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-400 pl-4 list-decimal">
-        <li class="pl-1">
-          <strong class="text-slate-800 dark:text-slate-200">1. Subir PDF:</strong> Carga tu PDF de oferta académica con "Seleccionar PDF" o utiliza el botón "Cargar ejemplo".
-        </li>
-        <li class="pl-1">
-          <strong class="text-slate-800 dark:text-slate-200">2. Filtrar y Seleccionar:</strong> Usa el interruptor de Médico Cirujano, los filtros de etapa/semestre y el buscador para elegir tus materias.
-        </li>
-        <li class="pl-1">
-          <strong class="text-slate-800 dark:text-slate-200">3. Preferencias:</strong> Configura tu hora de entrada agradable para optimizar las opciones de horario.
-        </li>
-        <li class="pl-1">
-          <strong class="text-slate-800 dark:text-slate-200">4. Opciones de horario:</strong> Visualiza los horarios generados, revisa créditos, hora de entrada y <strong class="text-slate-800 dark:text-slate-200">personaliza el color de cada materia</strong>.
-        </li>
-        <li class="pl-1">
-          <strong class="text-slate-800 dark:text-slate-200">5. Agenda semanal:</strong> Explora tu horario por día o en vista de cuadrícula (7-8 a 21-22), con opción de mostrar horas libres.
-        </li>
-        <li class="pl-1">
-          <strong class="text-slate-800 dark:text-slate-200">6. Controles superiores:</strong> Cambia entre vistas de Paneles o Ventana única, activa el tema oscuro o descarga/imprime tu horario.
-        </li>
+        <li class="pl-1"><strong class="text-slate-800 dark:text-slate-200">1. Subir PDF:</strong> Carga tu PDF de oferta académica o usa "Cargar ejemplo".</li>
+        <li class="pl-1"><strong class="text-slate-800 dark:text-slate-200">2. Filtrar y Seleccionar:</strong> Elige tus materias y docentes.</li>
+        <li class="pl-1"><strong class="text-slate-800 dark:text-slate-200">3. Preferencias:</strong> Configura tu hora de entrada agradable.</li>
+        <li class="pl-1"><strong class="text-slate-800 dark:text-slate-200">4. Opciones de horario:</strong> Filtra/selecciona grupos permitidos por materia y revisa todas las combinaciones posibles.</li>
+        <li class="pl-1"><strong class="text-slate-800 dark:text-slate-200">5. Agenda semanal:</strong> Revisa todos los días sin omisiones.</li>
       </ol>
     </details>
   </div>
 
-  <!-- Contenedor principal -->
   <main id="mainGrid" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <!-- Columna izquierda: 1. PDF, 2. Materias y grupos, 3. Preferencias -->
     <div id="leftColumn" class="lg:col-span-5 space-y-6">
-      <!-- Sección 1: Subir PDF -->
       <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex items-center justify-between gap-2 mb-3">
           <h2 class="text-base font-semibold">1. Subir PDF de oferta académica</h2>
@@ -237,13 +213,7 @@
           </button>
         </div>
 
-        <input
-          type="file"
-          id="pdfFileInput"
-          accept="application/pdf,.pdf"
-          onchange="handlePdfUpload(event)"
-          class="hidden"
-        />
+        <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" onchange="handlePdfUpload(event)" class="hidden" />
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button
@@ -284,7 +254,6 @@
         </div>
       </section>
 
-      <!-- Sección 2: Filtro Médico Cirujano y Selección de Materias -->
       <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div>
@@ -294,26 +263,17 @@
             </p>
           </div>
 
-          <!-- Interruptor deslizante ON/OFF Solo Médico Cirujano -->
           <label class="toggle-switch flex-col items-end gap-1">
             <span id="onlyMedBadge" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
               Solo Médico Cirujano: ON
             </span>
             <span class="flex items-center gap-2">
-              <input
-                type="checkbox"
-                id="onlyMedSwitch"
-                checked
-                onchange="handleOnlyMedToggle()"
-              />
-              <span class="toggle-track">
-                <span class="toggle-thumb"></span>
-              </span>
+              <input type="checkbox" id="onlyMedSwitch" checked onchange="handleOnlyMedToggle()" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
             </span>
           </label>
         </div>
 
-        <!-- Filtros múltiples de Etapa -->
         <div class="mt-3.5">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Etapas (selección múltiple)</span>
@@ -324,7 +284,6 @@
           <div id="stageChipsContainer" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Filtros múltiples de Semestre S1 - S10 -->
         <div class="mt-3">
           <span class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
             Semestres (selección múltiple S1–S10)
@@ -332,7 +291,6 @@
           <div id="semesterChipsContainer" class="grid grid-cols-5 gap-1.5"></div>
         </div>
 
-        <!-- Buscador -->
         <div class="mt-3">
           <input
             type="text"
@@ -343,11 +301,9 @@
           />
         </div>
 
-        <!-- Lista de materias y grupos -->
         <div id="subjectsListContainer" class="mt-4 space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
       </section>
 
-      <!-- Sección 3: Preferencias de horario -->
       <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <h2 class="text-base font-semibold mb-3">3. Preferencias de horario</h2>
 
@@ -384,18 +340,15 @@
       </section>
     </div>
 
-    <!-- Columna derecha: 4. Opciones de horario + Agenda semanal Lunes a Domingo -->
     <div id="rightColumn" class="lg:col-span-7 space-y-6">
-      <!-- Grupos en conflicto / Modo soñar no cuesta nada -->
       <div id="conflictsAndDreamContainer" class="space-y-3"></div>
 
-      <!-- Sección 4: Opciones de horario -->
       <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-base font-semibold">4. Opciones de horario</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">
-              Revisa créditos, hora de entrada diaria y elimina materias si lo necesitas.
+              Selecciona grupos permitidos por materia y explora todas las combinaciones posibles.
             </p>
           </div>
           <div id="optionsCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
@@ -403,17 +356,16 @@
           </div>
         </div>
 
-        <!-- Resumen de créditos, advertencia >74 y leyenda de hora de entrada -->
+        <!-- Selector de grupos por materia dentro de Sección 4 -->
+        <div id="groupSelectorPanel" class="mb-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3 space-y-2.5"></div>
+
         <div id="selectedScheduleSummaryBox" class="mb-4 space-y-2"></div>
 
-        <!-- Selector de opciones generadas -->
         <div id="scheduleOptionsList" class="flex gap-2 overflow-x-auto pb-2"></div>
 
-        <!-- Detalle de materias de la opción activa con botón Eliminar materia -->
         <div id="activeOptionSubjectsDetail" class="mt-3 space-y-2"></div>
       </section>
 
-      <!-- Agenda semanal Lunes a Domingo -->
       <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -424,7 +376,6 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Toggle horas libres -->
             <button
               type="button"
               id="freeHoursBtn"
@@ -434,7 +385,6 @@
               Horas libres: OFF
             </button>
 
-            <!-- Toggle vista: Tarjetas vs Cuadrícula 7:00 - 22:00 -->
             <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium">
               <button
                 type="button"
@@ -456,40 +406,40 @@
           </div>
         </div>
 
+        <div class="mb-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-3 text-xs text-amber-900 dark:text-amber-200"><strong>Aviso:</strong> Puede faltar algún día de la semana en las clases seleccionadas. Si notas que falta uno, agrégalo manualmente con <strong>Editar días y hora</strong> en el grupo correspondiente.</div>
         <div id="weeklyAgendaContainer"></div>
+        <div id="scheduleEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4" aria-hidden="true">
+          <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="scheduleEditorTitle">
+            <div class="flex items-start justify-between gap-3 mb-1"><div><h3 id="scheduleEditorTitle" class="text-base font-bold">Ajustar días y hora</h3><p id="scheduleEditorSubtitle" class="mt-1 text-xs text-slate-500 dark:text-slate-400"></p></div><button type="button" onclick="closeScheduleEditor()" aria-label="Cerrar" class="rounded-lg px-2 py-1 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">×</button></div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 mb-2">Selecciona los días. La hora indicada se aplicará a cada día seleccionado.</p>
+            <div id="scheduleEditorDays" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            <div class="grid grid-cols-2 gap-3 mt-4"><label class="text-xs font-medium text-slate-600 dark:text-slate-300">Desde<input id="scheduleEditorStart" type="time" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"></label><label class="text-xs font-medium text-slate-600 dark:text-slate-300">Hasta<input id="scheduleEditorEnd" type="time" class="mt-1 w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm"></label></div>
+            <div class="flex justify-end gap-2 mt-5"><button type="button" onclick="closeScheduleEditor()" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700">Cancelar</button><button type="button" onclick="saveScheduleEditor()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-700 text-white hover:bg-emerald-800">Aplicar a esta clase</button></div>
+          </div>
+        </div>
       </section>
     </div>
   </main>
 
   <script>
-    // =========================================================================
-    // 1. CATÁLOGO OFICIAL MÉDICO CIRUJANO (SEMESTRES 1 A 10 + CRÉDITOS EXACTOS)
-    // =========================================================================
     const MEDICO_CIRUJANO_CATALOG = [
-      // SEMESTRE 1
       { name: 'FÍSICO-QUÍMICA', code: 'MED986614', semester: 1, stage: 'Principiante', credits: 12 },
       { name: 'BIOLOGÍA CELULAR Y MOLECULAR', code: 'BAS988914', semester: 1, stage: 'Principiante', credits: 10 },
       { name: 'NOMENCLATURA MÉDICA', code: 'MED986214', semester: 1, stage: 'Principiante', credits: 4 },
       { name: "TIC'S APLICADAS A LAS CIENCIAS DE LA SALUD", code: 'MED986214', semester: 1, stage: 'Principiante', credits: 10 },
       { name: 'COMPETENCIAS COMUNICATIVAS CON ENFOQUE DE GÉNERO', code: 'HUM215600', semester: 1, stage: 'Principiante', credits: 8 },
       { name: 'ÉTICA Y FILOSOFÍA DE LA MEDICINA', code: 'MED986414', semester: 1, stage: 'Principiante', credits: 4 },
-
-      // SEMESTRE 2
       { name: 'BIOQUÍMICA GENERAL', code: 'BAS000800', semester: 2, stage: 'Principiante', credits: 12 },
       { name: 'EMBRIOLOGÍA HUMANA', code: 'BAS980900', semester: 2, stage: 'Principiante', credits: 6 },
       { name: 'ANATOMÍA HUMANA I', code: 'BAS000194', semester: 2, stage: 'Principiante', credits: 15 },
       { name: 'MICROBIOLOGÍA I', code: 'BAS001094', semester: 2, stage: 'Principiante', credits: 11 },
       { name: 'HISTOLOGÍA GENERAL', code: 'BAS981000', semester: 2, stage: 'Principiante', credits: 15 },
-
-      // SEMESTRE 3
       { name: 'BIOQUÍMICA MÉDICA', code: 'MED986514', semester: 3, stage: 'Principiante', credits: 8 },
       { name: 'METODOLOGÍA DE LA INVESTIGACIÓN EN SALUD', code: 'MED986514', semester: 3, stage: 'Principiante', credits: 6 },
       { name: 'ANATOMÍA HUMANA II', code: 'BAS000494', semester: 3, stage: 'Principiante', credits: 15 },
       { name: 'MICROBIOLOGÍA II', code: 'BAS001394', semester: 3, stage: 'Principiante', credits: 11 },
       { name: 'HISTOPATOLOGÍA', code: 'MED986814', semester: 3, stage: 'Principiante', credits: 15 },
       { name: 'FISIOLOGÍA HUMANA I', code: 'BAS000500', semester: 3, stage: 'Principiante', credits: 15 },
-
-      // SEMESTRE 4
       { name: 'FARMACOLOGÍA MÉDICA', code: 'MED982900', semester: 4, stage: 'Principiante', credits: 10 },
       { name: 'ESTADÍSTICA DESCRIPTIVA', code: 'PEC008100', semester: 4, stage: 'Principiante', credits: 6 },
       { name: 'ANATOMÍA POR IMAGEN', code: 'MED983100', semester: 4, stage: 'Principiante', credits: 6 },
@@ -497,24 +447,18 @@
       { name: 'GENÉTICA MÉDICA', code: 'MED982200', semester: 4, stage: 'Principiante', credits: 6 },
       { name: 'FISIOLOGÍA HUMANA II', code: 'BAS982100', semester: 4, stage: 'Principiante', credits: 15 },
       { name: 'SALUD COMUNITARIA I', code: 'MED982100', semester: 4, stage: 'Principiante', credits: 18 },
-
-      // SEMESTRE 5
       { name: 'TERAPÉUTICA MÉDICA', code: 'MED986914', semester: 5, stage: 'Intermedio', credits: 15 },
       { name: 'ESTADÍSTICA INFERENCIAL', code: 'PEC008900', semester: 5, stage: 'Intermedio', credits: 6 },
       { name: 'PROPEDÉUTICA MÉDICA', code: 'MED986314', semester: 5, stage: 'Intermedio', credits: 20 },
       { name: 'COMPETENCIAS PARA EL DESARROLLO HUMANO SUSTENTABLE CON ENFOQUE DE GÉNERO', code: 'HUM215700', semester: 5, stage: 'Intermedio', credits: 8 },
       { name: 'HABILIDADES MÉDICO QUIRÚRGICAS', code: 'MED990814', semester: 5, stage: 'Intermedio', credits: 10 },
       { name: 'SALUD COMUNITARIA II', code: 'MED987014', semester: 5, stage: 'Intermedio', credits: 15 },
-
-      // SEMESTRE 6
       { name: 'CARDIOLOGÍA', code: 'MED987214', semester: 6, stage: 'Intermedio', credits: 18 },
       { name: 'CIRUGÍA GENERAL', code: 'MED984500', semester: 6, stage: 'Intermedio', credits: 18 },
       { name: 'ENDOCRINOLOGÍA', code: 'MED984600', semester: 6, stage: 'Intermedio', credits: 7 },
       { name: 'HEMATOLOGÍA', code: 'MED989114', semester: 6, stage: 'Intermedio', credits: 4 },
       { name: 'INMUNOLOGÍA MÉDICA', code: 'MED982800', semester: 6, stage: 'Intermedio', credits: 6 },
       { name: 'MEDICINA BASADA EN EVIDENCIAS', code: 'MED020494', semester: 6, stage: 'Intermedio', credits: 8 },
-
-      // SEMESTRE 7
       { name: 'ORTOPEDIA', code: 'MED987514', semester: 7, stage: 'Intermedio', credits: 10 },
       { name: 'UROLOGÍA', code: 'MED987614', semester: 7, stage: 'Intermedio', credits: 8 },
       { name: 'INVESTIGACIÓN CLÍNICA I', code: 'MED986714', semester: 7, stage: 'Intermedio', credits: 6 },
@@ -523,8 +467,6 @@
       { name: 'PSIQUIATRÍA', code: 'MED987814', semester: 7, stage: 'Intermedio', credits: 6 },
       { name: 'PSICOLOGÍA MÉDICA', code: 'MED070794', semester: 7, stage: 'Intermedio', credits: 8 },
       { name: 'SEXUALIDAD HUMANA', code: 'MED240704', semester: 7, stage: 'Intermedio', credits: 8 },
-
-      // SEMESTRE 8
       { name: 'OFTALMOLOGÍA', code: 'MED985900', semester: 8, stage: 'Avanzado', credits: 5 },
       { name: 'EPIDEMIOLOGÍA', code: 'MED040594', semester: 8, stage: 'Avanzado', credits: 6 },
       { name: 'GERIATRÍA', code: 'MED988014', semester: 8, stage: 'Avanzado', credits: 6 },
@@ -532,24 +474,18 @@
       { name: 'NEUMOLOGÍA', code: 'MED987314', semester: 8, stage: 'Avanzado', credits: 18 },
       { name: 'OTORRINOLARINGOLOGÍA', code: 'MED986000', semester: 8, stage: 'Avanzado', credits: 7 },
       { name: 'MEDICINA COMUNITARIA', code: 'MED988114', semester: 8, stage: 'Avanzado', credits: 15 },
-
-      // SEMESTRE 9
       { name: 'PEDIATRÍA', code: 'MED988214', semester: 9, stage: 'Avanzado', credits: 18 },
       { name: 'GINECO-OBSTETRICIA', code: 'MED988314', semester: 9, stage: 'Avanzado', credits: 18 },
       { name: 'TÓPICOS SELECTOS DE MEDICINA LABORAL Y LEGAL', code: 'MED988414', semester: 9, stage: 'Avanzado', credits: 8 },
       { name: 'INFECTOLOGÍA', code: 'MED984700', semester: 9, stage: 'Avanzado', credits: 8 },
       { name: 'NEFROLOGÍA', code: 'MED987914', semester: 9, stage: 'Avanzado', credits: 8 },
       { name: 'NUTRICIÓN MÉDICA', code: 'MED984900', semester: 9, stage: 'Avanzado', credits: 6 },
-
-      // SEMESTRE 10
       { name: 'TALLER DE INTEGRACIÓN II', code: 'MED988514', semester: 10, stage: 'Avanzado', credits: 8 },
       { name: 'MEDICINA EN URGENCIAS', code: 'MED988614', semester: 10, stage: 'Avanzado', credits: 15 },
       { name: 'COMPETENCIAS DEL EJERCICIO DE LA CIUDADANÍA CON ENFOQUE DE GÉNERO', code: 'HUM215800', semester: 10, stage: 'Avanzado', credits: 10 },
       { name: 'INVESTIGACIÓN CLÍNICA II', code: 'MED988714', semester: 10, stage: 'Avanzado', credits: 8 },
       { name: 'NEUROLOGÍA', code: 'MED988814', semester: 10, stage: 'Avanzado', credits: 18 },
       { name: 'DERMATOLOGÍA', code: 'MED988814', semester: 10, stage: 'Avanzado', credits: 8 },
-
-      // OPTATIVAS
       { name: 'HABILIDADES PARA EL MANEJO DE EMOCIONES', code: 'DIS918400', semester: 10, stage: 'Optativas', credits: 8 },
       { name: 'HISTOLOGÍA MÉDICA', code: 'BAS000794', semester: 10, stage: 'Optativas', credits: 15 },
       { name: 'NOSOLOGÍA Y CLÍNICA DE ANGIOLOGÍA', code: 'MED082294', semester: 10, stage: 'Optativas', credits: 6 },
@@ -577,41 +513,30 @@
 
     const DAYS_ORDER = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 
-    // =========================================================================
-    // 2. ESTADO DE LA APLICACIÓN
-    // =========================================================================
     const state = {
       offerRows: [],
       selectedStages: new Set(),
       selectedSemesters: new Set(),
       selectedSubjects: new Set(),
-      subjectPrefs: new Map(), // subjectKey -> { preferredTeachers: Set, avoidedTeachers: Set, preferredGroups: Set }
-      subjectColors: new Map(), // subjectKey -> hex color
+      subjectPrefs: new Map(), // subjectKey -> { preferredTeachers: Set, avoidedTeachers: Set, preferredGroups: Set, allowedGroups: Set (vacío = todos) }
+      subjectColors: new Map(),
       pleasantArrivalMin: 480,
       generatedOptions: [],
+      totalCombinationsFound: 0,
+      combinationsTruncated: false,
       activeOptionIndex: 0,
+      editingScheduleId: null,
       showFreeHours: false,
-      agendaViewMode: 'cards', // 'cards' | 'grid'
-      windowLayout: 'split', // 'split' | 'single'
-      conflictResolutionMode: 'all_subjects', // 'all_subjects' | 'preferred_teacher'
+      agendaViewMode: 'cards',
+      windowLayout: 'split',
+      conflictResolutionMode: 'all_subjects',
       lastConflicts: [],
       dreamModeMessage: '',
     };
 
-    // =========================================================================
-    // 3. UTILIDADES Y NORMALIZACIÓN
-    // =========================================================================
     const DEFAULT_SUBJECT_COLORS = [
-      '#059669', // emerald 600
-      '#2563eb', // blue 600
-      '#7c3aed', // violet 600
-      '#db2777', // pink 600
-      '#d97706', // amber 600
-      '#0d9488', // teal 600
-      '#4f46e5', // indigo 600
-      '#c026d3', // fuchsia 600
-      '#ea580c', // orange 600
-      '#65a30d', // lime 600
+      '#059669', '#2563eb', '#7c3aed', '#db2777', '#d97706',
+      '#0d9488', '#4f46e5', '#c026d3', '#ea580c', '#65a30d',
     ];
 
     function getDefaultColorForKey(subjectKey) {
@@ -619,14 +544,11 @@
       for (let i = 0; i < subjectKey.length; i++) {
         hash = subjectKey.charCodeAt(i) + ((hash << 5) - hash);
       }
-      const index = Math.abs(hash) % DEFAULT_SUBJECT_COLORS.length;
-      return DEFAULT_SUBJECT_COLORS[index];
+      return DEFAULT_SUBJECT_COLORS[Math.abs(hash) % DEFAULT_SUBJECT_COLORS.length];
     }
 
     function getSubjectColor(subjectKey) {
-      if (state.subjectColors.has(subjectKey)) {
-        return state.subjectColors.get(subjectKey);
-      }
+      if (state.subjectColors.has(subjectKey)) return state.subjectColors.get(subjectKey);
       const color = getDefaultColorForKey(subjectKey);
       state.subjectColors.set(subjectKey, color);
       return color;
@@ -641,8 +563,7 @@
     }
 
     function resetSubjectColor(subjectKey) {
-      const defaultHex = getDefaultColorForKey(subjectKey);
-      state.subjectColors.set(subjectKey, defaultHex);
+      state.subjectColors.set(subjectKey, getDefaultColorForKey(subjectKey));
       saveSubjectColorsToLocalStorage();
       renderSubjectSelection();
       renderOptionsUI();
@@ -653,11 +574,8 @@
       try {
         const saved = localStorage.getItem('med_schedule_subject_colors');
         if (saved) {
-          const parsed = JSON.parse(saved);
-          Object.entries(parsed).forEach(([k, v]) => {
-            if (/^#[0-9a-f]{6}$/i.test(v)) {
-              state.subjectColors.set(k, v);
-            }
+          Object.entries(JSON.parse(saved)).forEach(([k, v]) => {
+            if (/^#[0-9a-f]{6}$/i.test(v)) state.subjectColors.set(k, v);
           });
         }
       } catch (_) {}
@@ -666,9 +584,7 @@
     function saveSubjectColorsToLocalStorage() {
       try {
         const obj = {};
-        state.subjectColors.forEach((v, k) => {
-          obj[k] = v;
-        });
+        state.subjectColors.forEach((v, k) => { obj[k] = v; });
         localStorage.setItem('med_schedule_subject_colors', JSON.stringify(obj));
       } catch (_) {}
     }
@@ -750,19 +666,19 @@
       return null;
     }
 
+    // FIX 1: Parser de horarios más tolerante a abreviaturas, espacios y rangos sin cero inicial
     function parseScheduleString(scheduleStr) {
       const blocks = [];
       const cleanedStr = String(scheduleStr || '')
         .replace(/\s+y\s+/gi, ', ')
-        .replace(/;/g, ',');
-      const dayRegex = /((?:Lunes|Martes|Mi[eé]rcoles|Jueves|Viernes|S[aá]bado|Domingo)\s+\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})/gi;
-      const matches = cleanedStr.match(dayRegex);
-      const parts = matches && matches.length > 0 ? matches : cleanedStr.split(',');
+        .replace(/[;|/]+/g, ', ');
 
-      parts.forEach((part) => {
-        const trimmed = String(part || '').trim();
-        const match = trimmed.match(/^([A-Za-zÁÉÍÓÚáéíóúñÑ]+)\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/);
-        if (!match) return;
+      const dayToken = '(?:Lunes|Martes|Mi[eé]rcoles|Mi[eé]|Jueves|Jue|Viernes|Vie|S[aá]bado|S[aá]b|Domingo|Dom)';
+      const timeRange = '(\\d{1,2}:\\d{2})\\s*(?:-|–|—|a|al)\\s*(\\d{1,2}:\\d{2})';
+      const regex = new RegExp(`(${dayToken})\\s*[:.]?\\s*${timeRange}`, 'gi');
+
+      let match;
+      while ((match = regex.exec(cleanedStr)) !== null) {
         const day = normalizeDayName(match[1]);
         const startMin = parseTimeToMinutes(match[2]);
         const endMin = parseTimeToMinutes(match[3]);
@@ -774,9 +690,19 @@
             rangeLabel: `${minutesToHHMM(startMin)} - ${minutesToHHMM(endMin)}`,
           });
         }
-      });
+      }
 
-      return blocks;
+      // Deduplicar bloques idénticos dentro de la misma fila
+      const unique = [];
+      const seen = new Set();
+      blocks.forEach((b) => {
+        const key = `${b.day}|${b.startMin}|${b.endMin}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(b);
+        }
+      });
+      return unique;
     }
 
     function getCatalogMeta(rawCode, subjectName) {
@@ -819,13 +745,11 @@
     function isRowFromMedicoCirujano(row) {
       const normCode = normalizeCode(row.rawCode || row.subjectKey);
       const normTitle = normalizeTitleKey(row.subjectName);
-      if (MEDICO_CIRUJANO_CATALOG.some((c) => normalizeCode(c.code) === normCode && normalizeTitleKey(c.name) === normTitle)) {
-        return true;
-      }
-      if (MEDICO_CIRUJANO_CATALOG.some((c) => normalizeCode(c.code) === normCode)) {
-        return true;
-      }
-      return false;
+      return MEDICO_CIRUJANO_CATALOG.some(
+        (c) =>
+          (normalizeCode(c.code) === normCode && normalizeTitleKey(c.name) === normTitle) ||
+          normalizeCode(c.code) === normCode
+      );
     }
 
     function getSubjectPrefs(subjectKey) {
@@ -834,14 +758,12 @@
           preferredTeachers: new Set(),
           avoidedTeachers: new Set(),
           preferredGroups: new Set(),
+          allowedGroups: new Set(),
         });
       }
       return state.subjectPrefs.get(subjectKey);
     }
 
-    // =========================================================================
-    // 4. TEMA OSCURO Y VENTANAS
-    // =========================================================================
     function applyDarkThemeUI(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
       const icon = document.getElementById('darkThemeIcon');
@@ -852,9 +774,7 @@
 
     function toggleDarkTheme() {
       const isDarkNow = !document.documentElement.classList.contains('dark');
-      try {
-        localStorage.setItem('med_schedule_dark_theme', isDarkNow ? '1' : '0');
-      } catch (_) {}
+      try { localStorage.setItem('med_schedule_dark_theme', isDarkNow ? '1' : '0'); } catch (_) {}
       applyDarkThemeUI(isDarkNow);
     }
 
@@ -880,9 +800,6 @@
       }
     }
 
-    // =========================================================================
-    // 5. CARGA Y PARSEO DE PDF
-    // =========================================================================
     function triggerPdfPicker() {
       const input = document.getElementById('pdfFileInput');
       if (!input) return;
@@ -898,14 +815,8 @@
       if (ta && !ta.value.trim()) {
         ta.value = state.offerRows
           .map((r) => [
-            r.rawCode,
-            r.subjectName,
-            r.group,
-            r.groupType,
-            r.teacher === 'N/A' ? '' : r.teacher,
-            r.room,
-            r.scheduleRaw,
-            r.capacity,
+            r.rawCode, r.subjectName, r.group, r.groupType,
+            r.teacher === 'N/A' ? '' : r.teacher, r.room, r.scheduleRaw, r.capacity,
           ].join(' | '))
           .join('\n');
       }
@@ -925,11 +836,24 @@
       showStatusBanner(`Se cargaron ${rows.length} registros de oferta.`, 'info');
     }
 
+    // FIX 1: Fusión de bloques de días cuando una fila del PDF viene partida en continuación
     function parseOfferLines(rawText) {
-      const lines = String(rawText || '')
-        .split(/\r?\n/)
+      const rawLines = String(rawText || '')
+        .replace(/(Lunes|Martes|Mi[e\u00e9]rcoles|Jueves|Viernes|S[a\u00e1]bado|Domingo)\s*\\?\s*\r?\n\s*(?=\d{1,2}:\d{2})/gi, '$1 ')        .split(/\r?\n/)
         .map((l) => l.trim())
         .filter((l) => l.length > 0);
+      const lines = [];
+      for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i];
+        const next = rawLines[i + 1] || '';
+        // PDF extraction can put a weekday and its time on separate lines.
+        if (/^(?:Lunes|Martes|Mi[e\u00e9]rcoles|Jueves|Viernes|S[a\u00e1]bado|Domingo)\s*\\?$/i.test(line) && /^\d{1,2}:\d{2}/.test(next)) {
+          lines.push(`${line.replace(/\\$/, '')} ${next}`);
+          i++;
+        } else {
+          lines.push(line);
+        }
+      }
 
       const rows = [];
       let currentRow = null;
@@ -953,7 +877,7 @@
             const blocks = parseScheduleString(scheduleRaw);
             const meta = getCatalogMeta(rawCode, subjectName);
 
-            rows.push({
+            const newRow = {
               id: `${rows.length}-${normalizeCode(rawCode)}-${group}`,
               rawCode,
               subjectKey: meta.canonicalKey,
@@ -966,7 +890,23 @@
               blocks,
               capacity,
               ...meta,
-            });
+            };
+
+            const existing = rows.find(
+              (r) =>
+                r.subjectKey === newRow.subjectKey &&
+                r.group === newRow.group &&
+                r.groupType.toLowerCase() === newRow.groupType.toLowerCase() &&
+                r.teacher === newRow.teacher
+            );
+            if (existing) {
+              existing.scheduleRaw = [existing.scheduleRaw, newRow.scheduleRaw].filter(Boolean).join(', ');
+              const map = new Map(existing.blocks.map((b) => [`${b.day}|${b.startMin}|${b.endMin}`, b]));
+              newRow.blocks.forEach((b) => map.set(`${b.day}|${b.startMin}|${b.endMin}`, b));
+              existing.blocks = Array.from(map.values());
+            } else {
+              rows.push(newRow);
+            }
             return;
           }
         }
@@ -976,8 +916,7 @@
           if (currentRow) rows.push(currentRow);
           const rawCode = codeMatch[1].trim();
           const rest = codeMatch[2].trim();
-
-          const schedMatch = rest.match(/((?:Lunes|Martes|Mi[eé]rcoles|Jueves|Viernes|S[aá]bado|Domingo)\s+\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}(?:\s*(?:,|y)\s*(?:Lunes|Martes|Mi[eé]rcoles|Jueves|Viernes|S[aá]bado|Domingo)\s+\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})*)/i);
+          const schedMatch = rest.match(/((?:Lunes|Martes|Mi[eé]rcoles|Jueves|Viernes|S[aá]bado|Domingo)\s+\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}(?:(?:\s*(?:,|y)\s*|\s+)(?:Lunes|Martes|Mi[eé]rcoles|Jueves|Viernes|S[aá]bado|Domingo)\s+\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})*)/i);
           const scheduleRaw = schedMatch ? schedMatch[1].trim() : '';
           const beforeSched = schedMatch ? rest.slice(0, schedMatch.index).trim() : rest;
           const afterSched = schedMatch ? rest.slice(schedMatch.index + schedMatch[0].length).trim() : '';
@@ -1009,7 +948,9 @@
           const extraBlocks = parseScheduleString(line);
           if (extraBlocks.length > 0) {
             currentRow.scheduleRaw = currentRow.scheduleRaw ? `${currentRow.scheduleRaw}, ${line}` : line;
-            currentRow.blocks.push(...extraBlocks);
+            const map = new Map(currentRow.blocks.map((b) => [`${b.day}|${b.startMin}|${b.endMin}`, b]));
+            extraBlocks.forEach((b) => map.set(`${b.day}|${b.startMin}|${b.endMin}`, b));
+            currentRow.blocks = Array.from(map.values());
           } else if (/^\d+$/.test(line)) {
             currentRow.capacity = parseInt(line, 10) || currentRow.capacity;
           } else if (currentRow.teacher === 'N/A' && /[A-ZÁÉÍÓÚÑ]{2,}/i.test(line)) {
@@ -1051,9 +992,7 @@
             });
           }
 
-          if (allLines.length > 0) {
-            return allLines.join('\n');
-          }
+          if (allLines.length > 0) return allLines.join('\n');
         } catch (err) {
           console.warn('PDF.js fallback a texto plano:', err);
         }
@@ -1080,10 +1019,7 @@
 
         if (parsedRows.length === 0) {
           if (labelEl) labelEl.textContent = `${file.name} (sin filas detectadas)`;
-          showStatusBanner(
-            'El PDF no contenía filas legibles automáticamente. Puedes editar/pegar el texto o usar el ejemplo.',
-            'warning'
-          );
+          showStatusBanner('El PDF no contenía filas legibles automáticamente.', 'warning');
           return;
         }
 
@@ -1095,7 +1031,7 @@
       } catch (err) {
         console.error(err);
         if (labelEl) labelEl.textContent = 'Error al leer PDF';
-        showStatusBanner('Ocurrió un error al leer el PDF. Intenta de nuevo o pega las filas manualmente.', 'error');
+        showStatusBanner('Ocurrió un error al leer el PDF.', 'error');
       }
     }
 
@@ -1108,35 +1044,24 @@
       showStatusBanner('Oferta de ejemplo cargada. Selecciona tus materias para armar horarios.', 'info');
     }
 
-    // =========================================================================
-    // 6. FILTROS MÚLTIPLES (ETAPA Y SEMESTRE S1-S10) Y SELECCIÓN DE MATERIAS
-    // =========================================================================
     function handleOnlyMedToggle() {
       const checked = document.getElementById('onlyMedSwitch')?.checked ?? true;
       const badge = document.getElementById('onlyMedBadge');
-      if (badge) {
-        badge.textContent = `Solo Médico Cirujano: ${checked ? 'ON' : 'OFF'}`;
-      }
+      if (badge) badge.textContent = `Solo Médico Cirujano: ${checked ? 'ON' : 'OFF'}`;
       renderSubjectSelection();
       generateAndRenderSchedules();
     }
 
     function toggleStageFilter(stage) {
-      if (state.selectedStages.has(stage)) {
-        state.selectedStages.delete(stage);
-      } else {
-        state.selectedStages.add(stage);
-      }
+      if (state.selectedStages.has(stage)) state.selectedStages.delete(stage);
+      else state.selectedStages.add(stage);
       renderStageAndSemesterChips();
       renderSubjectSelection();
     }
 
     function toggleSemesterFilter(sem) {
-      if (state.selectedSemesters.has(sem)) {
-        state.selectedSemesters.delete(sem);
-      } else {
-        state.selectedSemesters.add(sem);
-      }
+      if (state.selectedSemesters.has(sem)) state.selectedSemesters.delete(sem);
+      else state.selectedSemesters.add(sem);
       renderStageAndSemesterChips();
       renderSubjectSelection();
     }
@@ -1154,46 +1079,32 @@
       const stages = ['Principiante', 'Intermedio', 'Avanzado', 'Optativas'];
       const stageContainer = document.getElementById('stageChipsContainer');
       if (stageContainer) {
-        stageContainer.innerHTML = stages
-          .map((st) => {
-            const active = state.selectedStages.has(st);
-            return `
-              <button
-                type="button"
-                onclick="toggleStageFilter('${st}')"
-                class="px-2.5 py-1 rounded-xl text-xs font-semibold border transition ${
-                  active
-                    ? 'bg-emerald-600 text-white border-emerald-600'
-                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
-                }"
-              >
-                ${st}
-              </button>
-            `;
-          })
-          .join('');
+        stageContainer.innerHTML = stages.map((st) => {
+          const active = state.selectedStages.has(st);
+          return `
+            <button type="button" onclick="toggleStageFilter('${st}')"
+              class="px-2.5 py-1 rounded-xl text-xs font-semibold border transition ${
+                active
+                  ? 'bg-emerald-600 text-white border-emerald-600'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+              }">${st}</button>
+          `;
+        }).join('');
       }
 
       const semContainer = document.getElementById('semesterChipsContainer');
       if (semContainer) {
-        semContainer.innerHTML = Array.from({ length: 10 }, (_, idx) => idx + 1)
-          .map((sem) => {
-            const active = state.selectedSemesters.has(sem);
-            return `
-              <button
-                type="button"
-                onclick="toggleSemesterFilter(${sem})"
-                class="py-1 rounded-lg text-xs font-semibold border transition ${
-                  active
-                    ? 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-900 dark:border-emerald-600'
-                    : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700'
-                }"
-              >
-                S${sem}
-              </button>
-            `;
-          })
-          .join('');
+        semContainer.innerHTML = Array.from({ length: 10 }, (_, idx) => idx + 1).map((sem) => {
+          const active = state.selectedSemesters.has(sem);
+          return `
+            <button type="button" onclick="toggleSemesterFilter(${sem})"
+              class="py-1 rounded-lg text-xs font-semibold border transition ${
+                active
+                  ? 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-900 dark:border-emerald-600'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+              }">S${sem}</button>
+          `;
+        }).join('');
       }
     }
 
@@ -1223,24 +1134,18 @@
     }
 
     function toggleSubjectSelection(subjectKey, forceSelected = null) {
-      if (forceSelected === true) {
-        state.selectedSubjects.add(subjectKey);
-      } else if (forceSelected === false) {
-        state.selectedSubjects.delete(subjectKey);
-      } else if (state.selectedSubjects.has(subjectKey)) {
-        state.selectedSubjects.delete(subjectKey);
-      } else {
-        state.selectedSubjects.add(subjectKey);
-      }
+      if (forceSelected === true) state.selectedSubjects.add(subjectKey);
+      else if (forceSelected === false) state.selectedSubjects.delete(subjectKey);
+      else if (state.selectedSubjects.has(subjectKey)) state.selectedSubjects.delete(subjectKey);
+      else state.selectedSubjects.add(subjectKey);
       renderSubjectSelection();
       generateAndRenderSchedules();
     }
 
     function togglePreferTeacher(subjectKey, teacherName) {
       const prefs = getSubjectPrefs(subjectKey);
-      if (prefs.preferredTeachers.has(teacherName)) {
-        prefs.preferredTeachers.delete(teacherName);
-      } else {
+      if (prefs.preferredTeachers.has(teacherName)) prefs.preferredTeachers.delete(teacherName);
+      else {
         prefs.preferredTeachers.add(teacherName);
         prefs.avoidedTeachers.delete(teacherName);
         state.selectedSubjects.add(subjectKey);
@@ -1251,9 +1156,8 @@
 
     function toggleAvoidTeacher(subjectKey, teacherName) {
       const prefs = getSubjectPrefs(subjectKey);
-      if (prefs.avoidedTeachers.has(teacherName)) {
-        prefs.avoidedTeachers.delete(teacherName);
-      } else {
+      if (prefs.avoidedTeachers.has(teacherName)) prefs.avoidedTeachers.delete(teacherName);
+      else {
         prefs.avoidedTeachers.add(teacherName);
         prefs.preferredTeachers.delete(teacherName);
       }
@@ -1263,13 +1167,26 @@
 
     function togglePreferGroup(subjectKey, groupName) {
       const prefs = getSubjectPrefs(subjectKey);
-      if (prefs.preferredGroups.has(groupName)) {
-        prefs.preferredGroups.delete(groupName);
-      } else {
+      if (prefs.preferredGroups.has(groupName)) prefs.preferredGroups.delete(groupName);
+      else {
         prefs.preferredGroups.add(groupName);
         state.selectedSubjects.add(subjectKey);
       }
       renderSubjectSelection();
+      generateAndRenderSchedules();
+    }
+
+    // FIX 2: Alternar grupos permitidos para una materia en Sección 4
+    function toggleAllowedGroup(subjectKey, groupName) {
+      const prefs = getSubjectPrefs(subjectKey);
+      if (prefs.allowedGroups.has(groupName)) prefs.allowedGroups.delete(groupName);
+      else prefs.allowedGroups.add(groupName);
+      generateAndRenderSchedules();
+    }
+
+    function selectAllAllowedGroups(subjectKey) {
+      const prefs = getSubjectPrefs(subjectKey);
+      prefs.allowedGroups.clear();
       generateAndRenderSchedules();
     }
 
@@ -1303,7 +1220,6 @@
         if (onlyMed && !subj.isMed) return false;
         if (state.selectedStages.size > 0 && !state.selectedStages.has(subj.stage)) return false;
         if (state.selectedSemesters.size > 0 && !state.selectedSemesters.has(subj.estSemester)) return false;
-
         if (query) {
           const inSubj =
             subj.name.toLowerCase().includes(query) ||
@@ -1321,141 +1237,86 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-4 text-center text-xs text-slate-500 dark:text-slate-400">
-            No se encontraron materias con los filtros actuales. Prueba desactivar filtros o activar "Solo Médico Cirujano: OFF" para buscar manualmente.
-          </div>
-        `;
+        container.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-4 text-center text-xs text-slate-500">No se encontraron materias con los filtros actuales.</div>`;
         return;
       }
 
-      container.innerHTML = filtered
-        .map((subj) => {
-          const isSelected = state.selectedSubjects.has(subj.key);
-          const prefs = getSubjectPrefs(subj.key);
-          const uniqueTeachers = Array.from(new Set(subj.sections.map((s) => formatTeacherName(s.teacher))));
+      container.innerHTML = filtered.map((subj) => {
+        const isSelected = state.selectedSubjects.has(subj.key);
+        const prefs = getSubjectPrefs(subj.key);
+        const uniqueTeachers = Array.from(new Set(subj.sections.map((s) => formatTeacherName(s.teacher))));
 
-          return `
-            <div class="rounded-xl border ${
-              isSelected
-                ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20'
-                : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50'
-            } p-3.5 transition">
-              <div class="flex items-start justify-between gap-2">
-                <label class="flex items-start gap-2.5 cursor-pointer flex-1">
-                  <input
-                    type="checkbox"
-                    ${isSelected ? 'checked' : ''}
-                    onchange="toggleSubjectSelection('${subj.key}', this.checked)"
-                    class="mt-1 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
-                  />
-                  <div>
-                    <div class="text-sm font-semibold text-slate-900 dark:text-white">${subj.name}</div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-2 mt-0.5">
-                      <span>Clave: <strong>${subj.rawCode}</strong></span>
-                      ${subj.credits ? `<span>• ${subj.credits} créditos</span>` : ''}
-                      ${subj.estSemester ? `<span>• Sem. ${subj.estSemester}</span>` : ''}
-                      <span>• ${subj.stage}</span>
-                    </div>
+        return `
+          <div class="rounded-xl border ${
+            isSelected ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50'
+          } p-3.5 transition">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSubjectSelection('${subj.key}', this.checked)"
+                  class="mt-1 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+                <div>
+                  <div class="text-sm font-semibold text-slate-900 dark:text-white">${subj.name}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 flex flex-wrap gap-2 mt-0.5">
+                    <span>Clave: <strong>${subj.rawCode}</strong></span>
+                    ${subj.credits ? `<span>• ${subj.credits} créditos</span>` : ''}
+                    ${subj.estSemester ? `<span>• Sem. ${subj.estSemester}</span>` : ''}
+                    <span>• ${subj.stage}</span>
                   </div>
-                </label>
-                <!-- Selector de color personalizado -->
-                <div class="flex items-center gap-1.5 shrink-0" title="Color personalizado de la materia">
-                  <input
-                    type="color"
-                    value="${getSubjectColor(subj.key)}"
-                    onchange="setSubjectColor('${subj.key}', this.value)"
-                    class="w-7 h-7 rounded cursor-pointer border border-slate-300 dark:border-slate-700 bg-transparent p-0"
-                  />
                 </div>
-              </div>
+              </label>
+              <input type="color" value="${getSubjectColor(subj.key)}" onchange="setSubjectColor('${subj.key}', this.value)"
+                class="w-7 h-7 rounded cursor-pointer border border-slate-300 dark:border-slate-700 bg-transparent p-0 shrink-0" />
+            </div>
 
-              <!-- Grupos ofertados -->
-              <div class="mt-3 space-y-1.5">
-                <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                  Grupos y docentes ofertados:
-                </div>
-                ${subj.sections
-                  .map((sec) => {
-                    const teacherLabel = formatTeacherName(sec.teacher);
-                    const isPrefGroup = prefs.preferredGroups.has(sec.group);
-                    return `
-                      <div class="flex items-center justify-between gap-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-2.5 py-1.5 text-xs">
-                        <div class="min-w-0">
-                          <span class="font-semibold text-slate-800 dark:text-slate-100">Grupo ${sec.group}</span>
-                          <span class="text-slate-400">(${sec.groupType})</span>
-                          <span class="text-slate-500 dark:text-slate-400">• Doc: <strong>${teacherLabel}</strong></span>
-                          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                            ${sec.scheduleRaw || 'Horario por confirmar'} • Salón ${sec.room}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onclick="togglePreferGroup('${subj.key}', '${sec.group}')"
-                          class="shrink-0 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${
-                            isPrefGroup
-                              ? 'bg-amber-500 text-white border-amber-500'
-                              : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-amber-50 dark:hover:bg-amber-950/30'
-                          }"
-                        >
-                          ${isPrefGroup ? '★ Priorizado' : 'Priorizar grupo'}
-                        </button>
+            <div class="mt-3 space-y-1.5">
+              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300">Grupos y docentes ofertados:</div>
+              ${subj.sections.map((sec) => {
+                const teacherLabel = formatTeacherName(sec.teacher);
+                const isPrefGroup = prefs.preferredGroups.has(sec.group);
+                return `
+                  <div class="flex items-center justify-between gap-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-2.5 py-1.5 text-xs">
+                    <div class="min-w-0">
+                      <span class="font-semibold text-slate-800 dark:text-slate-100">Grupo ${sec.group}</span>
+                      <span class="text-slate-400">(${sec.groupType})</span>
+                      <span class="text-slate-500 dark:text-slate-400">• Doc: <strong>${teacherLabel}</strong></span>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        ${sec.scheduleRaw || 'Horario por confirmar'} • Salón ${sec.room}
                       </div>
-                    `;
-                  })
-                  .join('')}
-              </div>
+                    </div>
+                    <button type="button" onclick="togglePreferGroup('${subj.key}', '${sec.group}')"
+                      class="shrink-0 px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${
+                        isPrefGroup ? 'bg-amber-500 text-white border-amber-500' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                      }">
+                      ${isPrefGroup ? '★ Priorizado' : 'Priorizar grupo'}
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
 
-              <!-- Cuadro opcional: seleccionar profesor -->
-              <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800">
-                <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
-                  (Opcional) Seleccionar profesor:
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${uniqueTeachers
-                    .map((tName) => {
-                      const isPref = prefs.preferredTeachers.has(tName);
-                      const isAvoid = prefs.avoidedTeachers.has(tName);
-                      return `
-                        <div class="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden text-[11px]">
-                          <span class="px-2 py-1 font-medium text-slate-700 dark:text-slate-200">${tName}</span>
-                          <button
-                            type="button"
-                            onclick="togglePreferTeacher('${subj.key}', '${tName.replace(/'/g, "\\'")}')"
-                            class="px-2 py-1 font-semibold border-l border-slate-200 dark:border-slate-700 transition ${
-                              isPref
-                                ? 'bg-emerald-600 text-white'
-                                : 'hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400'
-                            }"
-                          >
-                            Priorizar
-                          </button>
-                          <button
-                            type="button"
-                            onclick="toggleAvoidTeacher('${subj.key}', '${tName.replace(/'/g, "\\'")}')"
-                            class="px-2 py-1 font-semibold border-l border-slate-200 dark:border-slate-700 transition ${
-                              isAvoid
-                                ? 'bg-rose-600 text-white'
-                                : 'hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-700 dark:text-rose-400'
-                            }"
-                          >
-                            Evitar
-                          </button>
-                        </div>
-                      `;
-                    })
-                    .join('')}
-                </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800">
+              <div class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1.5">(Opcional) Seleccionar profesor:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${uniqueTeachers.map((tName) => {
+                  const isPref = prefs.preferredTeachers.has(tName);
+                  const isAvoid = prefs.avoidedTeachers.has(tName);
+                  return `
+                    <div class="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden text-[11px]">
+                      <span class="px-2 py-1 font-medium text-slate-700 dark:text-slate-200">${tName}</span>
+                      <button type="button" onclick="togglePreferTeacher('${subj.key}', '${tName.replace(/'/g, "\\'")}')"
+                        class="px-2 py-1 font-semibold border-l border-slate-200 dark:border-slate-700 ${isPref ? 'bg-emerald-600 text-white' : 'text-emerald-700 dark:text-emerald-400'}">Priorizar</button>
+                      <button type="button" onclick="toggleAvoidTeacher('${subj.key}', '${tName.replace(/'/g, "\\'")}')"
+                        class="px-2 py-1 font-semibold border-l border-slate-200 dark:border-slate-700 ${isAvoid ? 'bg-rose-600 text-white' : 'text-rose-700 dark:text-rose-400'}">Evitar</button>
+                    </div>
+                  `;
+                }).join('')}
               </div>
             </div>
-          `;
-        })
-        .join('');
+          </div>
+        `;
+      }).join('');
     }
 
-    // =========================================================================
-    // 7. MOTOR DE ARMADO DE HORARIOS
-    // =========================================================================
     function updateArrivalPreference(val) {
       state.pleasantArrivalMin = val === 'any' ? null : parseInt(val, 10);
       generateAndRenderSchedules();
@@ -1468,9 +1329,7 @@
 
     function bundleHasInternalConflict(bundle) {
       const allBlocks = [];
-      bundle.forEach((sec) => {
-        (sec.blocks || []).forEach((b) => allBlocks.push(b));
-      });
+      bundle.forEach((sec) => (sec.blocks || []).forEach((b) => allBlocks.push(b)));
       for (let i = 0; i < allBlocks.length; i++) {
         for (let j = i + 1; j < allBlocks.length; j++) {
           if (blocksOverlap(allBlocks[i], allBlocks[j])) return true;
@@ -1484,8 +1343,10 @@
       const prefs = getSubjectPrefs(subjectKey);
 
       const filteredRows = rowsForSubj.filter((r) => {
-        if (!allowedAvoided && prefs.avoidedTeachers.has(formatTeacherName(r.teacher))) {
-          return false;
+        if (!allowedAvoided && prefs.avoidedTeachers.has(formatTeacherName(r.teacher))) return false;
+        if (prefs.allowedGroups.size > 0) {
+          const baseGrp = r.group.split('-')[0];
+          if (!prefs.allowedGroups.has(r.group) && !prefs.allowedGroups.has(baseGrp)) return false;
         }
         return true;
       });
@@ -1497,22 +1358,15 @@
       const bases = theoryRows.length > 0 ? theoryRows : filteredRows;
 
       bases.forEach((baseRow) => {
-        const matchingLabs = labRows.filter((lab) => {
-          return lab.group.toUpperCase().startsWith(baseRow.group.toUpperCase() + '-');
-        });
-
+        const matchingLabs = labRows.filter((lab) => lab.group.toUpperCase().startsWith(baseRow.group.toUpperCase() + '-'));
         const candidateLabs = matchingLabs.length > 0 ? matchingLabs : labRows;
 
         if (candidateLabs.length === 0) {
-          if (!bundleHasInternalConflict([baseRow])) {
-            bundles.push([baseRow]);
-          }
+          if (!bundleHasInternalConflict([baseRow])) bundles.push([baseRow]);
         } else {
           candidateLabs.forEach((labRow) => {
             const combo = [baseRow, labRow];
-            if (!bundleHasInternalConflict(combo)) {
-              bundles.push(combo);
-            }
+            if (!bundleHasInternalConflict(combo)) bundles.push(combo);
           });
         }
       });
@@ -1526,40 +1380,37 @@
       sections.forEach((sec) => {
         const prefs = getSubjectPrefs(sec.subjectKey);
         const tName = formatTeacherName(sec.teacher);
-
         if (prefs.preferredTeachers.has(tName)) score += 120;
         if (prefs.avoidedTeachers.has(tName)) score -= 500;
         if (prefs.preferredGroups.has(sec.group)) score += 100;
-
         prefs.preferredGroups.forEach((pg) => {
-          if (sec.group.toUpperCase().startsWith(pg.toUpperCase() + '-')) {
-            score += 65;
-          }
+          if (sec.group.toUpperCase().startsWith(pg.toUpperCase() + '-')) score += 65;
         });
-
         (sec.blocks || []).forEach((b) => allBlocks.push(b));
       });
 
       if (state.pleasantArrivalMin !== null && allBlocks.length > 0) {
         const byDay = new Map();
         allBlocks.forEach((b) => {
-          if (!byDay.has(b.day)) byDay.set(b.day, b.startMin);
-          else byDay.set(b.day, Math.min(byDay.get(b.day), b.startMin));
+          if (!byDay.has(b.day) || b.startMin < byDay.get(b.day)) byDay.set(b.day, b.startMin);
         });
         byDay.forEach((firstStart) => {
-          const diff = Math.abs(firstStart - state.pleasantArrivalMin);
-          score -= Math.round(diff / 15) * 6;
+          score -= Math.round(Math.abs(firstStart - state.pleasantArrivalMin) / 15) * 6;
         });
       }
-
       return score;
     }
 
-    function solveCombinations(candidateLists, ignoreConflicts = false) {
+    // FIX 2: Sin límite artificial de 25; tope de seguridad alto solo para evitar congelar el navegador
+    function solveCombinations(candidateLists, ignoreConflicts = false, maxResults = 2000) {
       const results = [];
+      let truncated = false;
 
       function backtrack(idx, chosenSections, usedBlocks) {
-        if (results.length >= 25) return;
+        if (results.length >= maxResults) {
+          truncated = true;
+          return;
+        }
         if (idx === candidateLists.length) {
           results.push({
             sections: [...chosenSections],
@@ -1593,7 +1444,10 @@
       }
 
       backtrack(0, [], []);
-      return results.sort((a, b) => b.score - a.score);
+      return {
+        options: results.sort((a, b) => b.score - a.score),
+        truncated,
+      };
     }
 
     function setConflictResolutionMode(mode) {
@@ -1605,6 +1459,8 @@
       const selectedKeys = Array.from(state.selectedSubjects);
       state.lastConflicts = [];
       state.dreamModeMessage = '';
+      state.totalCombinationsFound = 0;
+      state.combinationsTruncated = false;
 
       if (selectedKeys.length === 0) {
         state.generatedOptions = [];
@@ -1620,42 +1476,28 @@
         const rows = state.offerRows.filter((r) => r.subjectKey === key);
         if (rows.length === 0) return;
         let bundles = buildSubjectEnrollmentBundles(rows, false);
-        if (bundles.length === 0) {
-          bundles = buildSubjectEnrollmentBundles(rows, true);
-        }
-        if (bundles.length > 0) {
-          candidateLists.push({ key, name: rows[0].subjectName, bundles });
-        }
+        if (bundles.length === 0) bundles = buildSubjectEnrollmentBundles(rows, true);
+        if (bundles.length > 0) candidateLists.push({ key, name: rows[0].subjectName, bundles });
       });
 
       selectedKeys.forEach((key) => {
         const prefs = getSubjectPrefs(key);
         if (prefs.preferredTeachers.size === 0) return;
-
         prefs.preferredTeachers.forEach((tName) => {
           const rows = state.offerRows.filter((r) => r.subjectKey === key);
           const matchingBundles = buildSubjectEnrollmentBundles(rows, true).filter((b) =>
             b.some((sec) => formatTeacherName(sec.teacher) === tName)
           );
           if (matchingBundles.length === 0) return;
-
           const otherLists = candidateLists.filter((item) => item.key !== key).map((item) => item.bundles);
-          const compatible = matchingBundles.some((mb) => {
-            const testLists = [[mb], ...otherLists];
-            return solveCombinations(testLists, false).length > 0;
-          });
-
+          const compatible = matchingBundles.some((mb) => solveCombinations([[mb], ...otherLists], false, 1).options.length > 0);
           if (!compatible) {
-            state.lastConflicts.push({
-              subjectKey: key,
-              subjectName: rows[0]?.subjectName || key,
-              teacherName: tName,
-            });
+            state.lastConflicts.push({ subjectKey: key, subjectName: rows[0]?.subjectName || key, teacherName: tName });
           }
         });
       });
 
-      let rawOptions = [];
+      let solved = { options: [], truncated: false };
 
       if (state.lastConflicts.length > 0 && state.conflictResolutionMode === 'preferred_teacher') {
         const primary = state.lastConflicts[0];
@@ -1666,30 +1508,34 @@
 
         if (teacherBundle) {
           const otherLists = candidateLists.filter((item) => item.key !== primary.subjectKey).map((item) => item.bundles);
-          const othersSolved = solveCombinations(otherLists, false);
-          if (othersSolved.length > 0) {
-            rawOptions = othersSolved.map((opt) => ({
-              sections: [...teacherBundle, ...opt.sections],
-              score: scoreScheduleOption([...teacherBundle, ...opt.sections]),
-            }));
+          const othersSolved = solveCombinations(otherLists, false, 2000);
+          if (othersSolved.options.length > 0) {
+            solved = {
+              options: othersSolved.options.map((opt) => ({
+                sections: [...teacherBundle, ...opt.sections],
+                score: scoreScheduleOption([...teacherBundle, ...opt.sections]),
+              })),
+              truncated: othersSolved.truncated,
+            };
           } else {
-            rawOptions = [{ sections: [...teacherBundle], score: scoreScheduleOption(teacherBundle) }];
+            solved = { options: [{ sections: [...teacherBundle], score: scoreScheduleOption(teacherBundle) }], truncated: false };
           }
-          state.dreamModeMessage = `Soñar no cuesta nada: se priorizó al docente ${primary.teacherName} en ${primary.subjectName} con las opciones más realistas posibles.`;
+          state.dreamModeMessage = `Soñar no cuesta nada: se priorizó al docente ${primary.teacherName} en ${primary.subjectName}.`;
         }
       }
 
-      if (rawOptions.length === 0) {
-        rawOptions = solveCombinations(candidateLists.map((c) => c.bundles), false);
+      if (solved.options.length === 0) {
+        solved = solveCombinations(candidateLists.map((c) => c.bundles), false, 2000);
       }
 
-      if (rawOptions.length === 0) {
-        state.dreamModeMessage =
-          'Soñar no cuesta nada: tus filtros o combinaciones actuales chocan entre sí. Aquí tienes las opciones más realistas disponibles sin bloquear choques.';
-        rawOptions = solveCombinations(candidateLists.map((c) => c.bundles), true);
+      if (solved.options.length === 0) {
+        state.dreamModeMessage = 'Soñar no cuesta nada: tus filtros actuales chocan entre sí; se muestran combinaciones sin bloquear choques.';
+        solved = solveCombinations(candidateLists.map((c) => c.bundles), true, 2000);
       }
 
-      state.generatedOptions = rawOptions.slice(0, 10);
+      state.generatedOptions = solved.options;
+      state.totalCombinationsFound = solved.options.length;
+      state.combinationsTruncated = solved.truncated;
       state.activeOptionIndex = 0;
 
       renderConflictsAndDreamUI();
@@ -1697,75 +1543,36 @@
       renderWeeklyAgenda();
     }
 
-    // =========================================================================
-    // 8. RENDERIZADO DE CONFLICTOS, SECCIÓN 4 Y AGENDA (LUNES A DOMINGO)
-    // =========================================================================
     function renderConflictsAndDreamUI() {
       const container = document.getElementById('conflictsAndDreamContainer');
       if (!container) return;
-
       const parts = [];
-
       if (state.dreamModeMessage) {
-        parts.push(`
-          <div class="rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200">
-            <div class="font-bold">✨ ${state.dreamModeMessage}</div>
-          </div>
-        `);
+        parts.push(`<div class="rounded-2xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 text-sm text-amber-900 dark:text-amber-200"><div class="font-bold">✨ ${state.dreamModeMessage}</div></div>`);
       }
-
       if (state.lastConflicts.length > 0) {
         const c = state.lastConflicts[0];
         parts.push(`
           <div class="rounded-2xl border border-rose-200 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-4 space-y-2.5">
-            <div class="text-sm font-bold text-rose-800 dark:text-rose-200">
-              Grupos en conflicto
-            </div>
-            <p class="text-xs text-rose-700 dark:text-rose-300">
-              No es posible tomar al docente <strong>${c.teacherName}</strong> en <strong>${c.subjectName}</strong> junto con todas las materias seleccionadas sin empalmes. ¿Qué deseas priorizar?
-            </p>
+            <div class="text-sm font-bold text-rose-800 dark:text-rose-200">Grupos en conflicto</div>
+            <p class="text-xs text-rose-700 dark:text-rose-300">No es posible tomar al docente <strong>${c.teacherName}</strong> en <strong>${c.subjectName}</strong> sin empalmes.</p>
             <div class="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onclick="setConflictResolutionMode('all_subjects')"
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                  state.conflictResolutionMode === 'all_subjects'
-                    ? 'bg-rose-700 text-white border-rose-700'
-                    : 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-700'
-                }"
-              >
-                Priorizar todas las materias
-              </button>
-              <button
-                type="button"
-                onclick="setConflictResolutionMode('preferred_teacher')"
-                class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                  state.conflictResolutionMode === 'preferred_teacher'
-                    ? 'bg-rose-700 text-white border-rose-700'
-                    : 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-700'
-                }"
-              >
-                Priorizar docente deseado (${c.teacherName})
-              </button>
+              <button type="button" onclick="setConflictResolutionMode('all_subjects')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border ${state.conflictResolutionMode === 'all_subjects' ? 'bg-rose-700 text-white border-rose-700' : 'bg-white dark:bg-slate-900 text-rose-700'}">Priorizar todas las materias</button>
+              <button type="button" onclick="setConflictResolutionMode('preferred_teacher')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border ${state.conflictResolutionMode === 'preferred_teacher' ? 'bg-rose-700 text-white border-rose-700' : 'bg-white dark:bg-slate-900 text-rose-700'}">Priorizar docente (${c.teacherName})</button>
             </div>
           </div>
         `);
       }
-
       container.innerHTML = parts.join('');
     }
 
     function computeOptionCredits(sections) {
       const seenSubjects = new Map();
       sections.forEach((sec) => {
-        if (!seenSubjects.has(sec.subjectKey)) {
-          seenSubjects.set(sec.subjectKey, Number(sec.credits) || 0);
-        }
+        if (!seenSubjects.has(sec.subjectKey)) seenSubjects.set(sec.subjectKey, Number(sec.credits) || 0);
       });
       let total = 0;
-      seenSubjects.forEach((cr) => {
-        total += cr;
-      });
+      seenSubjects.forEach((cr) => { total += cr; });
       return total;
     }
 
@@ -1773,23 +1580,16 @@
       const dayFirstArrival = new Map();
       sections.forEach((sec) => {
         (sec.blocks || []).forEach((b) => {
-          if (!dayFirstArrival.has(b.day) || b.startMin < dayFirstArrival.get(b.day)) {
-            dayFirstArrival.set(b.day, b.startMin);
-          }
+          if (!dayFirstArrival.has(b.day) || b.startMin < dayFirstArrival.get(b.day)) dayFirstArrival.set(b.day, b.startMin);
         });
       });
-
       const activeDays = DAYS_ORDER.filter((d) => dayFirstArrival.has(d));
       if (activeDays.length === 0) return 'Sin horas de entrada registradas.';
-
       const uniqueTimes = new Set(activeDays.map((d) => dayFirstArrival.get(d)));
       if (uniqueTimes.size === 1) {
-        const onlyTime = minutesToHHMM(activeDays.map((d) => dayFirstArrival.get(d))[0]);
-        return `Entrarías a las ${onlyTime} todos los días (${activeDays.join(', ')}).`;
+        return `Entrarías a las ${minutesToHHMM(dayFirstArrival.get(activeDays[0]))} todos los días.`;
       }
-
-      const details = activeDays.map((d) => `${d}: ${minutesToHHMM(dayFirstArrival.get(d))}`).join(' • ');
-      return `Tu hora de entrada varía según el día → ${details}.`;
+      return `Entrada por día → ${activeDays.map((d) => `${d}: ${minutesToHHMM(dayFirstArrival.get(d))}`).join(' • ')}.`;
     }
 
     function removeSubjectFromActiveOption(subjectKey) {
@@ -1798,23 +1598,63 @@
       generateAndRenderSchedules();
     }
 
+    function renderGroupSelectorPanel() {
+      const panel = document.getElementById('groupSelectorPanel');
+      if (!panel) return;
+
+      const keys = Array.from(state.selectedSubjects);
+      if (keys.length === 0) {
+        panel.innerHTML = `<div class="text-xs text-slate-500 dark:text-slate-400">Selecciona materias en la sección 2 para filtrar grupos aquí.</div>`;
+        return;
+      }
+
+      panel.innerHTML = keys.map((key) => {
+        const rows = state.offerRows.filter((r) => r.subjectKey === key);
+        if (rows.length === 0) return '';
+        const prefs = getSubjectPrefs(key);
+        const groups = Array.from(new Set(rows.map((r) => r.group)));
+        const allAllowed = prefs.allowedGroups.size === 0;
+
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-slate-800 dark:text-slate-100 truncate max-w-[230px]">${rows[0].subjectName}</span>
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" onclick="selectAllAllowedGroups('${key}')"
+                class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${allAllowed ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'}">
+                Todos
+              </button>
+              ${groups.map((grp) => {
+                const active = allAllowed || prefs.allowedGroups.has(grp);
+                return `
+                  <button type="button" onclick="toggleAllowedGroup('${key}', '${grp}')"
+                    class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${
+                      active ? 'bg-slate-900 dark:bg-emerald-700 text-white border-slate-900 dark:border-emerald-700' : 'bg-white dark:bg-slate-900 text-slate-400 border-slate-300 dark:border-slate-700'
+                    }">
+                    ${grp}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderOptionsUI() {
+      renderGroupSelectorPanel();
+
       const countBadge = document.getElementById('optionsCountBadge');
       const summaryBox = document.getElementById('selectedScheduleSummaryBox');
       const listEl = document.getElementById('scheduleOptionsList');
       const detailEl = document.getElementById('activeOptionSubjectsDetail');
-
       if (!countBadge || !summaryBox || !listEl || !detailEl) return;
 
-      countBadge.textContent = `${state.generatedOptions.length} ${state.generatedOptions.length === 1 ? 'opción' : 'opciones'}`;
+      const suffix = state.combinationsTruncated ? '+' : '';
+      countBadge.textContent = `${state.totalCombinationsFound}${suffix} ${state.totalCombinationsFound === 1 ? 'opción' : 'opciones'}`;
 
       if (state.generatedOptions.length === 0) {
         summaryBox.innerHTML = '';
-        listEl.innerHTML = `
-          <div class="text-xs text-slate-500 dark:text-slate-400 py-2">
-            Selecciona al menos una materia en la sección 2 para ver opciones de horario.
-          </div>
-        `;
+        listEl.innerHTML = `<div class="text-xs text-slate-500 py-2">Selecciona al menos una materia para ver combinaciones.</div>`;
         detailEl.innerHTML = '';
         return;
       }
@@ -1827,96 +1667,54 @@
         <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-3 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-semibold text-slate-800 dark:text-slate-100">
-              Créditos de esta opción: <span class="text-emerald-700 dark:text-emerald-400 font-bold">${totalCredits} créditos</span>
+              Créditos: <span class="text-emerald-700 dark:text-emerald-400 font-bold">${totalCredits} créditos</span>
             </span>
             <span class="text-slate-600 dark:text-slate-300">${arrivalLegend}</span>
           </div>
-          ${
-            totalCredits > 74
-              ? `<div class="rounded-lg bg-rose-100 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 px-3 py-1.5 text-xs font-semibold text-rose-800 dark:text-rose-200">
-                  ⚠️ Advertencia: este horario suma ${totalCredits} créditos (supera el límite de 74 créditos).
-                </div>`
-              : ''
-          }
+          ${state.combinationsTruncated ? `<div class="text-[11px] text-amber-700 dark:text-amber-300">Se alcanzó el tope de seguridad de 2,000 combinaciones para esta búsqueda.</div>` : ''}
+          ${totalCredits > 74 ? `<div class="rounded-lg bg-rose-100 dark:bg-rose-950/60 border border-rose-300 px-3 py-1.5 text-xs font-semibold text-rose-800 dark:text-rose-200">⚠️ Supera el límite de 74 créditos.</div>` : ''}
         </div>
       `;
 
-      listEl.innerHTML = state.generatedOptions
-        .map((opt, idx) => {
-          const isActive = idx === state.activeOptionIndex;
-          return `
-            <button
-              type="button"
-              onclick="selectScheduleOption(${idx})"
-              class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
-                isActive
-                  ? 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-900 dark:border-emerald-600'
-                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
-              }"
-            >
-              Opción ${idx + 1}
-            </button>
-          `;
-        })
-        .join('');
+      listEl.innerHTML = state.generatedOptions.map((_, idx) => {
+        const isActive = idx === state.activeOptionIndex;
+        return `
+          <button type="button" onclick="selectScheduleOption(${idx})"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+              isActive ? 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-900 dark:border-emerald-600' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            }">
+            Opción ${idx + 1}
+          </button>
+        `;
+      }).join('');
 
       const groupedBySubj = new Map();
       activeOpt.sections.forEach((sec) => {
         if (!groupedBySubj.has(sec.subjectKey)) {
-          groupedBySubj.set(sec.subjectKey, {
-            subjectKey: sec.subjectKey,
-            subjectName: sec.subjectName,
-            credits: sec.credits,
-            items: [],
-          });
+          groupedBySubj.set(sec.subjectKey, { subjectKey: sec.subjectKey, subjectName: sec.subjectName, credits: sec.credits, items: [] });
         }
         groupedBySubj.get(sec.subjectKey).items.push(sec);
       });
 
-      detailEl.innerHTML = Array.from(groupedBySubj.values())
-        .map((grp) => {
-          const color = getSubjectColor(grp.subjectKey);
-          const colorStyle = `style="border-left-color: ${color}; color: ${color};"`;
-          const itemsSummary = grp.items
-            .map((it) => `Grupo ${it.group} (${it.groupType}) • Doc: ${formatTeacherName(it.teacher)} • Salón ${it.room}`)
-            .join(' | ');
-          return `
-            <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 px-3 py-2 text-xs">
-              <div class="min-w-0">
-                <div class="font-semibold text-slate-900 dark:text-white" ${colorStyle}>
-                  ${grp.subjectName} ${grp.credits ? `<span class="text-slate-500 font-normal">(${grp.credits} cr.)</span>` : ''}
-                </div>
-                <div class="text-[11px] text-slate-600 dark:text-slate-400 truncate">${itemsSummary}</div>
-              </div>
-              <div class="flex items-center gap-1">
-                <input
-                  type="color"
-                  value="${color}"
-                  onchange="setSubjectColor('${grp.subjectKey}', this.value)"
-                  class="w-6 h-6 rounded cursor-pointer border border-slate-300 dark:border-slate-700 bg-transparent p-0"
-                  title="Color personalizado de la materia"
-                />
-                <button
-                  type="button"
-                  onclick="resetSubjectColor('${grp.subjectKey}')"
-                  class="text-[11px] px-1 text-slate-500 hover:text-slate-900 dark:hover:text-white"
-                  title="Restablecer color por defecto"
-                >
-                  ↺
-                </button>
-              </div>
-              <button
-                type="button"
-                onclick="removeSubjectFromActiveOption('${grp.subjectKey}')"
-                class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-[11px] font-semibold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition"
-                title="Eliminar materia"
-              >
-                Eliminar materia
-              </button>
+      detailEl.innerHTML = Array.from(groupedBySubj.values()).map((grp) => {
+        const color = getSubjectColor(grp.subjectKey);
+        const itemsSummary = grp.items.map((it) => `Grupo ${it.group} (${it.groupType}) • Doc: ${formatTeacherName(it.teacher)} • Salón ${it.room}`).join(' | ');
+        const scheduleEditors = grp.items.map((it) => `<button type="button" onclick="openScheduleEditor('${encodeURIComponent(it.id)}')" class="mt-1 mr-1 px-2 py-1 rounded-lg border border-emerald-200 dark:border-emerald-900 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40">Editar días y hora · ${it.group} ${it.groupType}</button>`).join('');
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-semibold" style="color: ${color};">${grp.subjectName} ${grp.credits ? `<span class="text-slate-500 font-normal">(${grp.credits} cr.)</span>` : ''}</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 truncate">${itemsSummary}</div>
+              <div class="flex flex-wrap">${scheduleEditors}</div>
             </div>
-          `;
-        })
-        .join('');
+            <div class="flex items-center gap-1">
+              <input type="color" value="${color}" onchange="setSubjectColor('${grp.subjectKey}', this.value)" class="w-6 h-6 rounded cursor-pointer border bg-transparent p-0" />
+              <button type="button" onclick="resetSubjectColor('${grp.subjectKey}')" class="text-[11px] px-1 text-slate-500">↺</button>
+            </div>
+            <button type="button" onclick="removeSubjectFromActiveOption('${grp.subjectKey}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-semibold">Eliminar materia</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function selectScheduleOption(idx) {
@@ -1946,6 +1744,33 @@
       renderWeeklyAgenda();
     }
 
+    function openScheduleEditor(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      const sec = (state.generatedOptions[state.activeOptionIndex]?.sections || []).find((item) => item.id === id);
+      if (!sec) return;
+      state.editingScheduleId = id;
+      const days = new Set((sec.blocks || []).map((block) => block.day));
+      const first = (sec.blocks || [])[0];
+      document.getElementById('scheduleEditorSubtitle').textContent = `${sec.subjectName} · Grupo ${sec.group} (${sec.groupType})`;
+      document.getElementById('scheduleEditorDays').innerHTML = DAYS_ORDER.map((day) => `<label class="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-2 text-xs cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800"><input type="checkbox" name="scheduleEditorDay" value="${day}" ${days.has(day) ? 'checked' : ''} class="accent-emerald-700"> ${day}</label>`).join('');
+      document.getElementById('scheduleEditorStart').value = first ? minutesToHHMM(first.startMin) : '08:00';
+      document.getElementById('scheduleEditorEnd').value = first ? minutesToHHMM(first.endMin) : '09:00';
+      const modal = document.getElementById('scheduleEditorModal'); modal.classList.remove('hidden'); modal.classList.add('flex'); modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeScheduleEditor() {
+      const modal = document.getElementById('scheduleEditorModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); modal.setAttribute('aria-hidden', 'true'); state.editingScheduleId = null;
+    }
+    function saveScheduleEditor() {
+      const id = state.editingScheduleId;
+      const days = Array.from(document.querySelectorAll('input[name="scheduleEditorDay"]:checked')).map((input) => input.value);
+      const startMin = parseTimeToMinutes(document.getElementById('scheduleEditorStart').value);
+      const endMin = parseTimeToMinutes(document.getElementById('scheduleEditorEnd').value);
+      if (!days.length || startMin === null || endMin === null || endMin <= startMin) { showStatusBanner('Selecciona al menos un día y un rango de horas válido.', 'warning'); return; }
+      const row = state.offerRows.find((item) => item.id === id); if (!row) return;
+      row.blocks = days.map((day) => ({ day, startMin, endMin, rangeLabel: `${minutesToHHMM(startMin)} - ${minutesToHHMM(endMin)}` }));
+      row.scheduleRaw = row.blocks.map((block) => `${block.day} ${block.rangeLabel}`).join(', ');
+      closeScheduleEditor(); generateAndRenderSchedules(); showStatusBanner('Días y hora actualizados para esta clase.', 'success');
+    }
     function getDayEntries(sections, day) {
       const entries = [];
       sections.forEach((sec) => {
@@ -1969,77 +1794,59 @@
     function renderWeeklyAgenda() {
       const container = document.getElementById('weeklyAgendaContainer');
       if (!container) return;
-
       const activeOpt = state.generatedOptions[state.activeOptionIndex];
-      if (!activeOpt || !activeOpt.sections || activeOpt.sections.length === 0) {
-        container.innerHTML = `
-          <div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500 dark:text-slate-400">
-            Aún no hay un horario armado para mostrar de lunes a domingo.
-          </div>
-        `;
+      if (!activeOpt?.sections?.length) {
+        container.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-xs text-slate-500">Aún no hay un horario armado para mostrar de lunes a domingo.</div>`;
         return;
       }
-
-      if (state.agendaViewMode === 'grid') {
-        renderHourGridAgenda(container, activeOpt.sections);
-      } else {
-        renderCardsAgenda(container, activeOpt.sections);
-      }
+      if (state.agendaViewMode === 'grid') renderHourGridAgenda(container, activeOpt.sections);
+      else renderCardsAgenda(container, activeOpt.sections);
     }
 
+    function isLabClass(ev) {
+      return /(?:^|[-\s])L\d+(?:$|[-\s])/i.test(String(ev.group || '')) || /lab/i.test(String(ev.groupType || ''));
+    }
+
+    function darkenHexColor(hex, factor = 0.82) {
+      const value = String(hex || '#334155').replace('#', '');
+      const parts = [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16));
+      return `#${parts.map((channel) => Math.round(channel * factor).toString(16).padStart(2, '0')).join('')}`;
+    }
     function renderCardsAgenda(container, sections) {
       container.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-7 gap-3">
           ${DAYS_ORDER.map((day) => {
             const entries = getDayEntries(sections, day);
             const timelineItems = [];
-
             entries.forEach((ev, idx) => {
-              if (state.showFreeHours && idx > 0) {
-                const prev = entries[idx - 1];
-                if (ev.startMin > prev.endMin) {
-                  timelineItems.push({
-                    type: 'free',
-                    startMin: prev.endMin,
-                    endMin: ev.startMin,
-                  });
-                }
+              if (state.showFreeHours && idx > 0 && ev.startMin > entries[idx - 1].endMin) {
+                timelineItems.push({ type: 'free', startMin: entries[idx - 1].endMin, endMin: ev.startMin });
               }
               timelineItems.push({ type: 'class', data: ev });
             });
-
             return `
               <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-2.5 min-h-[160px] flex flex-col">
-                <div class="text-xs font-bold text-slate-800 dark:text-slate-100 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">
-                  ${day}
-                </div>
-                ${
-                  timelineItems.length === 0
-                    ? `<div class="text-[11px] text-slate-400 italic my-auto text-center">Sin clases</div>`
-                    : `<div class="space-y-2 flex-1">
-                        ${timelineItems
-                          .map((item) => {
-                            if (item.type === 'free') {
-                              return `
-                                <div class="rounded-lg border border-dashed border-emerald-400/70 dark:border-emerald-700 bg-emerald-50/60 dark:bg-emerald-950/30 px-2 py-1 text-[11px] text-emerald-800 dark:text-emerald-300 text-center">
-                                  Hora libre: ${minutesToHHMM(item.startMin)} - ${minutesToHHMM(item.endMin)}
-                                </div>
-                              `;
-                            }
-                            const ev = item.data;
-                            const subjColor = getSubjectColor(ev.subjectKey);
-                            return `
-                              <div class="rounded-lg bg-white dark:bg-slate-900 border-l-4 border border-slate-200 dark:border-slate-700 p-2 text-[11px] shadow-2xs space-y-0.5" style="border-left-color: ${subjColor};">
-                                <div class="font-bold" style="color: ${subjColor};">${ev.rangeLabel}</div>
-                                <div class="font-semibold text-slate-900 dark:text-white leading-snug">${ev.subjectName}</div>
-                                <div class="text-slate-700 dark:text-slate-300">Grupo: <strong>${ev.group}</strong> (${ev.groupType})</div>
-                                <div class="text-slate-600 dark:text-slate-400">Docente: <strong>${ev.teacher}</strong></div>
-                                <div class="text-slate-600 dark:text-slate-400">Salón: <strong>${ev.room}</strong></div>
-                              </div>
-                            `;
-                          })
-                          .join('')}
-                      </div>`
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-100 pb-2 mb-2 border-b border-slate-200 dark:border-slate-800">${day}</div>
+                ${timelineItems.length === 0
+                  ? `<div class="text-[11px] text-slate-400 italic my-auto text-center">Sin clases</div>`
+                  : `<div class="space-y-2 flex-1">${timelineItems.map((item) => {
+                      if (item.type === 'free') {
+                        return `<div class="rounded-lg border border-dashed border-emerald-400 bg-emerald-50/60 px-2 py-1 text-[11px] text-emerald-800 text-center">Hora libre: ${minutesToHHMM(item.startMin)} - ${minutesToHHMM(item.endMin)}</div>`;
+                      }
+                      const ev = item.data;
+                      const subjColor = getSubjectColor(ev.subjectKey);
+                      const isLab = isLabClass(ev);
+                      const cardBg = isLab ? darkenHexColor(subjColor) : '';
+                      return `
+                        <div class="rounded-lg ${isLab ? 'text-white border-slate-600 dark:border-slate-600' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700'} border-l-4 border p-2 text-[11px] space-y-0.5" style="border-left-color: ${subjColor}; ${isLab ? `background-color: ${cardBg};` : ''}">
+                          <div class="font-bold" style="color: ${isLab ? '#fff' : subjColor};">${ev.rangeLabel}</div>
+                          <div class="font-semibold ${isLab ? 'text-white' : 'text-slate-900 dark:text-white'}">${ev.subjectName}</div>
+                          <div class="${isLab ? 'text-white/90' : 'text-slate-700 dark:text-slate-300'}">Grupo: <strong>${ev.group}</strong> (${ev.groupType}) ${isLab ? '<span class="ml-1 rounded bg-white/20 px-1.5 py-0.5 text-[9px] font-bold uppercase">Lab</span>' : ''}</div>
+                          <div class="${isLab ? 'text-white/90' : 'text-slate-600 dark:text-slate-400'}">Docente: <strong>${ev.teacher}</strong></div>
+                          <div class="${isLab ? 'text-white/90' : 'text-slate-600 dark:text-slate-400'}">Salón: <strong>${ev.room}</strong></div>
+                        </div>
+                      `;
+                    }).join('')}</div>`
                 }
               </div>
             `;
@@ -2056,29 +1863,18 @@
       container.innerHTML = `
         <div class="hour-grid-scroll rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
           <div class="min-w-[820px]">
-            <!-- Encabezado de días -->
             <div class="grid grid-cols-8 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-xs font-bold">
-              <div class="p-2.5 text-slate-500 dark:text-slate-400 border-r border-slate-200 dark:border-slate-800">Hora</div>
-              ${DAYS_ORDER.map(
-                (d) => `<div class="p-2.5 text-center text-slate-800 dark:text-slate-100 border-r last:border-r-0 border-slate-200 dark:border-slate-800">${d}</div>`
-              ).join('')}
+              <div class="p-2.5 text-slate-500 border-r border-slate-200 dark:border-slate-800">Hora</div>
+              ${DAYS_ORDER.map((d) => `<div class="p-2.5 text-center border-r last:border-r-0 border-slate-200 dark:border-slate-800">${d}</div>`).join('')}
             </div>
 
-            <!-- Cuerpo de horas y bloques -->
             <div class="grid grid-cols-8 relative" style="height: ${(endHour - startHour) * rowHeight}px;">
               <div class="border-r border-slate-200 dark:border-slate-800 relative">
-                ${Array.from({ length: endHour - startHour }, (_, i) => {
-                  const h1 = startHour + i;
-                  const h2 = h1 + 1;
-                  return `
-                    <div
-                      style="top: ${i * rowHeight}px; height: ${rowHeight}px;"
-                      class="absolute inset-x-0 px-2 flex items-center text-[11px] font-medium text-slate-500 dark:text-slate-400 border-b border-slate-100 dark:border-slate-800/70"
-                    >
-                      ${h1} - ${h2}
-                    </div>
-                  `;
-                }).join('')}
+                ${Array.from({ length: endHour - startHour }, (_, i) => `
+                  <div style="top: ${i * rowHeight}px; height: ${rowHeight}px;" class="absolute inset-x-0 px-2 flex items-center text-[11px] font-medium text-slate-500 border-b border-slate-100 dark:border-slate-800/70">
+                    ${startHour + i} - ${startHour + i + 1}
+                  </div>
+                `).join('')}
               </div>
 
               ${DAYS_ORDER.map((day) => {
@@ -2091,53 +1887,35 @@
                     }
                   }
                 }
-
                 return `
                   <div class="relative border-r last:border-r-0 border-slate-200 dark:border-slate-800">
                     ${Array.from({ length: endHour - startHour }, (_, i) => `
-                      <div
-                        style="top: ${i * rowHeight}px; height: ${rowHeight}px;"
-                        class="absolute inset-x-0 border-b border-slate-100 dark:border-slate-800/70 pointer-events-none"
-                      ></div>
+                      <div style="top: ${i * rowHeight}px; height: ${rowHeight}px;" class="absolute inset-x-0 border-b border-slate-100 dark:border-slate-800/70 pointer-events-none"></div>
                     `).join('')}
 
-                    ${freeSlots
-                      .map((fs) => {
-                        const topPx = ((fs.startMin - startHour * 60) / 60) * rowHeight;
-                        const heightPx = Math.max(18, ((fs.endMin - fs.startMin) / 60) * rowHeight);
-                        return `
-                          <div
-                            style="top: ${topPx}px; height: ${heightPx}px;"
-                            class="absolute inset-x-1 rounded-md border border-dashed border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/30 px-1.5 flex items-center justify-center text-[10px] font-medium text-emerald-800 dark:text-emerald-300 z-10"
-                          >
-                            Libre (${minutesToHHMM(fs.startMin)}-${minutesToHHMM(fs.endMin)})
-                          </div>
-                        `;
-                      })
-                      .join('')}
+                    ${freeSlots.map((fs) => {
+                      const topPx = ((fs.startMin - startHour * 60) / 60) * rowHeight;
+                      const heightPx = Math.max(18, ((fs.endMin - fs.startMin) / 60) * rowHeight);
+                      return `<div style="top: ${topPx}px; height: ${heightPx}px;" class="absolute inset-x-1 rounded-md border border-dashed border-emerald-400 bg-emerald-50/70 px-1.5 flex items-center justify-center text-[10px] font-medium text-emerald-800 z-10">Libre (${minutesToHHMM(fs.startMin)}-${minutesToHHMM(fs.endMin)})</div>`;
+                    }).join('')}
 
-                    ${entries
-                      .map((ev) => {
-                        const clampedStart = Math.max(ev.startMin, startHour * 60);
-                        const clampedEnd = Math.min(ev.endMin, endHour * 60);
-                        if (clampedEnd <= clampedStart) return '';
-                        const topPx = ((clampedStart - startHour * 60) / 60) * rowHeight + 1;
-                        const heightPx = Math.max(24, ((clampedEnd - clampedStart) / 60) * rowHeight - 2);
-                        const subjColor = getSubjectColor(ev.subjectKey);
-                        return `
-                          <div
-                            title="${ev.subjectName} · Grp ${ev.group} · ${ev.teacher} · Salón ${ev.room} (${ev.rangeLabel})"
-                            style="top: ${topPx}px; height: ${heightPx}px; background-color: ${subjColor};"
-                            class="absolute inset-x-1 rounded-lg text-white p-1.5 shadow-sm overflow-hidden z-20 flex flex-col justify-between"
-                          >
-                            <div class="text-[11px] font-bold leading-tight truncate">${ev.subjectName}</div>
-                            <div class="text-[10px] leading-tight opacity-95 truncate">
-                              Grp ${ev.group} • ${ev.teacher} • Salón ${ev.room}
-                            </div>
-                          </div>
-                        `;
-                      })
-                      .join('')}
+                    ${entries.map((ev) => {
+                      const clampedStart = Math.max(ev.startMin, startHour * 60);
+                      const clampedEnd = Math.min(ev.endMin, endHour * 60);
+                      if (clampedEnd <= clampedStart) return '';
+                      const topPx = ((clampedStart - startHour * 60) / 60) * rowHeight + 1;
+                      const heightPx = Math.max(24, ((clampedEnd - clampedStart) / 60) * rowHeight - 2);
+                      const subjColor = getSubjectColor(ev.subjectKey);
+                      const isLab = isLabClass(ev);
+                      return `
+                        <div title="${ev.subjectName} · Grp ${ev.group} · ${ev.teacher} · Salón ${ev.room} (${ev.rangeLabel})"
+                          style="top: ${topPx}px; height: ${heightPx}px; background-color: ${isLab ? darkenHexColor(subjColor) : subjColor};"
+                          class="absolute inset-x-1 rounded-lg text-white p-1.5 shadow-sm overflow-hidden z-20 flex flex-col justify-between">
+                          <div class="text-[11px] font-bold leading-tight truncate">${ev.subjectName}${isLab ? ' · Lab' : ''}</div>
+                          <div class="text-[10px] leading-tight opacity-95 truncate">Grp ${ev.group} • ${ev.teacher} • Salón ${ev.room}</div>
+                        </div>
+                      `;
+                    }).join('')}
                   </div>
                 `;
               }).join('')}
@@ -2147,9 +1925,6 @@
       `;
     }
 
-    // =========================================================================
-    // 9. DESCARGAR IMAGEN DEL HORARIO (CLON LIMPIO Y NÍTIDO)
-    // =========================================================================
     async function downloadScheduleImage() {
       const agendaContainer = document.getElementById('weeklyAgendaContainer');
       const activeOpt = state.generatedOptions?.[state.activeOptionIndex];
@@ -2159,18 +1934,8 @@
       }
 
       showStatus('Generando imagen nítida del horario...', 'info');
-
-      // Clon limpio fuera de pantalla para exportar sin recortes ni texto empalmado
       const exportWrapper = document.createElement('div');
-      exportWrapper.style.position = 'fixed';
-      exportWrapper.style.left = '-99999px';
-      exportWrapper.style.top = '0';
-      exportWrapper.style.width = '1480px';
-      exportWrapper.style.padding = '24px';
-      exportWrapper.style.backgroundColor = '#ffffff';
-      exportWrapper.style.color = '#0f172a';
-      exportWrapper.style.fontFamily = 'Inter, system-ui, sans-serif';
-      exportWrapper.style.zIndex = '-1';
+      exportWrapper.style.cssText = 'position:fixed;left:-99999px;top:0;width:1480px;padding:24px;background:#fff;color:#0f172a;font-family:Inter,system-ui,sans-serif;z-index:-1;';
 
       const title = document.createElement('div');
       title.style.cssText = 'font-size:20px;font-weight:700;margin-bottom:14px;';
@@ -2178,21 +1943,14 @@
       exportWrapper.appendChild(title);
 
       const clone = agendaContainer.cloneNode(true);
-      clone.querySelectorAll('.hour-grid-scroll').forEach((el) => {
-        el.style.overflow = 'visible';
-      });
-      clone.querySelectorAll('.min-w-\\[820px\\]').forEach((el) => {
-        el.style.minWidth = '1430px';
-        el.style.width = '1430px';
-      });
+      clone.querySelectorAll('.hour-grid-scroll').forEach((el) => { el.style.overflow = 'visible'; });
+      clone.querySelectorAll('.min-w-\\[820px\\]').forEach((el) => { el.style.minWidth = '1430px'; el.style.width = '1430px'; });
 
-      // Dar más aire vertical a la cuadrícula solo en la copia exportada
       const gridBody = clone.querySelector('.grid.grid-cols-8.relative');
       if (gridBody) {
         const oldHeight = parseFloat(gridBody.style.height) || 660;
-        const factor = 1.6; // ~70px por hora
+        const factor = 1.6;
         gridBody.style.height = `${Math.round(oldHeight * factor)}px`;
-
         gridBody.querySelectorAll('[style*="top:"]').forEach((node) => {
           const topMatch = node.style.top.match(/([\d.]+)px/);
           const hMatch = node.style.height.match(/([\d.]+)px/);
@@ -2213,10 +1971,7 @@
       document.body.appendChild(exportWrapper);
 
       try {
-        if (document.fonts?.ready) {
-          await document.fonts.ready;
-        }
-
+        if (document.fonts?.ready) await document.fonts.ready;
         const canvas = await html2canvas(exportWrapper, {
           backgroundColor: '#ffffff',
           scale: 2,
@@ -2227,10 +1982,8 @@
           windowWidth: exportWrapper.scrollWidth,
           windowHeight: exportWrapper.scrollHeight,
         });
-
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('No se pudo crear el PNG');
-
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.download = `horario-medico-cirujano-opcion-${state.activeOptionIndex + 1}.png`;
@@ -2239,7 +1992,6 @@
         link.click();
         link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-
         showStatus('Imagen del horario descargada con mayor nitidez.', 'success');
       } catch (err) {
         console.error(err);
@@ -2254,9 +2006,6 @@
       showStatusBanner(message, mapped);
     }
 
-    // =========================================================================
-    // 10. INICIALIZACIÓN
-    // =========================================================================
     function refreshAllUI() {
       renderStageAndSemesterChips();
       renderSubjectSelection();
@@ -2265,13 +2014,9 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       let savedDark = false;
-      try {
-        savedDark = localStorage.getItem('med_schedule_dark_theme') === '1';
-      } catch (_) {}
+      try { savedDark = localStorage.getItem('med_schedule_dark_theme') === '1'; } catch (_) {}
       applyDarkThemeUI(savedDark);
-
       loadSubjectColorsFromLocalStorage();
-
       state.offerRows = parseOfferLines(SAMPLE_OFFER_TEXT);
       refreshAllUI();
     });
